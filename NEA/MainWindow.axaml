@@ -1,9 +1,37 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        xmlns:lvc="using:LiveChartsCore.SkiaSharpView.Avalonia"
         x:Class="NEA.MainWindow"
-        Title="NEA">
-    Welcome to Avalonia!
+        Title="NEA Graphical Calculator">
+
+    <Grid RowDefinitions="Auto,Auto,*">
+        <!-- Panel for UI Controls -->
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Spacing="5" Margin="10">
+            <ComboBox Name="GraphTypeBox" Width="120" SelectedIndex="0">
+                <ComboBoxItem Content="Polar" />
+                <ComboBoxItem Content="Parametric" />
+                <ComboBoxItem Content="Cartesian" />
+            </ComboBox>
+            <TextBlock Name="EquationLabel" Text="r =" VerticalAlignment="Center"/>
+            <TextBox Name="EquationBox" Watermark="e.g., 2 * cos(x)" Width="200"/>
+            <TextBox Name="EquationBoxY" Watermark="y(t) for Parametric" Width="200" IsVisible="False"/>
+            <Button Content="Plot" Click="PlotButton_Click"/>
+        </StackPanel>
+        
+        <!-- Axis Range Controls -->
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="5" Margin="10">
+            <TextBlock Text="X Range:" VerticalAlignment="Center"/>
+            <TextBox Name="XMinBox" Watermark="Min" Width="60" Text="-10"/>
+            <TextBox Name="XMaxBox" Watermark="Max" Width="60" Text="10"/>
+            <TextBlock Text="Y Range:" VerticalAlignment="Center" Margin="10,0,0,0"/>
+            <TextBox Name="YMinBox" Watermark="Min" Width="60" Text="-10"/>
+            <TextBox Name="YMaxBox" Watermark="Max" Width="60" Text="10"/>
+        </StackPanel>
+        
+        <!-- The Chart -->
+        <lvc:CartesianChart 
+            Grid.Row="2" 
+            Series="{Binding Series}"/>
+    </Grid>
+    
 </Window>
